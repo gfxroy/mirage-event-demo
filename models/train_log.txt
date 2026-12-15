@@ -1,0 +1,12 @@
+subjects: 75 train / 25 held-out test (no overlap)
+features built: (33375, 62) windows in 14s; label counts {'rest': 20209, 'pinch': 5321, 'hold': 1953, 'fist': 3447, 'drag': 2445}
+[full] window-level held-out acc 0.915 balanced 0.872
+[emg_only] window-level held-out acc 0.851 balanced 0.726
+   (model_full: 784 clips in 90s)
+[clip-level model_full] acc 0.907 balanced 0.900 recall {'rest': 0.9465648854961832, 'pinch': 0.8088235294117647, 'hold': 0.859375, 'fist': 0.8984375, 'drag': 0.9846153846153847}
+   (model_emg_only: 784 clips in 89s)
+[clip-level model_emg_only] acc 0.791 balanced 0.764 recall {'rest': 0.9198473282442748, 'pinch': 0.8382352941176471, 'hold': 0.546875, 'fist': 0.8671875, 'drag': 0.6461538461538462}
+   (threshold_fallback: 784 clips in 23s)
+[clip-level threshold_fallback] acc 0.631 balanced 0.571 recall {'rest': 0.9351145038167938, 'pinch': 0.40441176470588236, 'hold': 0.4921875, 'fist': 0.5625, 'drag': 0.46153846153846156}
+done in 225s -> /Users/aaditya/mirage/work/claude/semg-handoff/event_demo/models
+.venv/bin/python -u -m mirage.gestures --jobs 4  432.86s user 12.68s system 197% cpu 3:45.63 total

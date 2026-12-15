@@ -1,0 +1,40 @@
+// Headless Chrome UI check. Usage: node tests/ui_screenshot.mjs [baseUrl=http://127.0.0.1:8811] [outDir=tests/shots]
+// Needs playwright-core (taken from idea-sim/node_modules) and system Google Chrome. Not run from /tmp.
+import { createRequire } from 'module';
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(os.homedir(), 'mirage/work/idea-sim/node_modules/playwright-core'));
+const base = process.argv[2] || 'http://127.0.0.1:8811';
+const out = process.argv[3] || path.join(path.dirname(new URL(import.meta.url).pathname), 'shots');
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+page.on('requestfailed', (r) => errors.push('requestfailed: ' + r.url()));
+await page.goto(base, { waitUntil: 'load' });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: path.join(out, '1_idle.png') });
+await page.click('#btn-sim');
+await page.waitForTimeout(3500);
+await page.screenshot({ path: path.join(out, '2_running.png') });
+// movement check: sample the EMG canvas twice
+const sig = async () => page.evaluate(() => { const c = document.getElementById('cv-raw'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 97) h = (h * 31 + d[i]) | 0; return h; });
+const a = await sig(); await page.waitForTimeout(120); const b = await sig();
+const fps = await page.evaluate(() => window.__mirage.fps);
+await page.click('#gesture-pick button[data-v="fist"]');
+await page.click('#btn-cal');
+await page.waitForTimeout(2500);
+await page.screenshot({ path: path.join(out, '3_fist_cal.png') });
+await page.click('#view-pick button[data-v="raw"]'); await page.waitForTimeout(400);
+await page.screenshot({ path: path.join(out, '4_raw_only.png') });
+await page.click('#view-pick button[data-v="both"]');
+await page.click('#btn-sim'); await page.waitForTimeout(600);
+const overflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sh: document.documentElement.scrollHeight, ch: document.documentElement.clientHeight }));
+await page.screenshot({ path: path.join(out, '5_stopped.png') });
+const info = await page.evaluate(() => ({ fps: window.__mirage.fps, frames: window.__mirage.frames, jsErrors: window.__mirage.errors }));
+console.log(JSON.stringify({ errors, traceMoved: a !== b, fps, overflow, info }, null, 1));
+await browser.close();

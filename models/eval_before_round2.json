@@ -1,0 +1,631 @@
+{
+ "window_level_full": {
+  "accuracy": 0.914598961338719,
+  "balanced_accuracy": 0.8722904727155478,
+  "per_class_recall": {
+   "rest": 0.9632227488151659,
+   "pinch": 0.8023255813953488,
+   "hold": 0.83,
+   "fist": 0.8354143019296254,
+   "drag": 0.9304897314375987
+  },
+  "per_class_precision": {
+   "rest": 0.978809477942593,
+   "pinch": 0.8214285714285714,
+   "hold": 0.7919847328244275,
+   "fist": 0.7619047619047619,
+   "drag": 0.9203125
+  },
+  "support": {
+   "rest": 5275,
+   "pinch": 1376,
+   "hold": 500,
+   "fist": 881,
+   "drag": 633
+  },
+  "labels": [
+   "rest",
+   "pinch",
+   "hold",
+   "fist",
+   "drag"
+  ],
+  "confusion_rows_true_cols_pred": [
+   [
+    5081,
+    110,
+    7,
+    68,
+    9
+   ],
+   [
+    64,
+    1104,
+    60,
+    106,
+    42
+   ],
+   [
+    4,
+    25,
+    415,
+    56,
+    0
+   ],
+   [
+    32,
+    71,
+    42,
+    736,
+    0
+   ],
+   [
+    10,
+    34,
+    0,
+    0,
+    589
+   ]
+  ],
+  "n": 8665
+ },
+ "window_level_emg_only": {
+  "accuracy": 0.8513560300057703,
+  "balanced_accuracy": 0.7255258018191789,
+  "per_class_recall": {
+   "rest": 0.9474881516587678,
+   "pinch": 0.7492732558139535,
+   "hold": 0.536,
+   "fist": 0.7945516458569807,
+   "drag": 0.6003159557661928
+  },
+  "per_class_precision": {
+   "rest": 0.9763625708146122,
+   "pinch": 0.7816527672479151,
+   "hold": 0.5702127659574469,
+   "fist": 0.642791551882461,
+   "drag": 0.5688622754491018
+  },
+  "support": {
+   "rest": 5275,
+   "pinch": 1376,
+   "hold": 500,
+   "fist": 881,
+   "drag": 633
+  },
+  "labels": [
+   "rest",
+   "pinch",
+   "hold",
+   "fist",
+   "drag"
+  ],
+  "confusion_rows_true_cols_pred": [
+   [
+    4998,
+    148,
+    3,
+    119,
+    7
+   ],
+   [
+    73,
+    1031,
+    39,
+    157,
+    76
+   ],
+   [
+    4,
+    15,
+    268,
+    49,
+    164
+   ],
+   [
+    37,
+    86,
+    17,
+    700,
+    41
+   ],
+   [
+    7,
+    39,
+    143,
+    64,
+    380
+   ]
+  ],
+  "n": 8665
+ },
+ "window_majority_baseline_acc": 0.6087709174841316,
+ "clip_level": {
+  "model_full": {
+   "accuracy": 0.9068877551020408,
+   "balanced_accuracy": 0.8995632599046666,
+   "per_class_recall": {
+    "rest": 0.9465648854961832,
+    "pinch": 0.8088235294117647,
+    "hold": 0.859375,
+    "fist": 0.8984375,
+    "drag": 0.9846153846153847
+   },
+   "per_class_precision": {
+    "rest": 0.9763779527559056,
+    "pinch": 0.9322033898305084,
+    "hold": 0.88,
+    "fist": 0.7419354838709677,
+    "drag": 0.9696969696969697
+   },
+   "support": {
+    "rest": 262,
+    "pinch": 136,
+    "hold": 128,
+    "fist": 128,
+    "drag": 130
+   },
+   "labels": [
+    "rest",
+    "pinch",
+    "hold",
+    "fist",
+    "drag"
+   ],
+   "confusion_rows_true_cols_pred": [
+    [
+     248,
+     7,
+     2,
+     1,
+     4
+    ],
+    [
+     4,
+     110,
+     0,
+     22,
+     0
+    ],
+    [
+     1,
+     0,
+     110,
+     17,
+     0
+    ],
+    [
+     0,
+     0,
+     13,
+     115,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     128
+    ]
+   ],
+   "n": 784,
+   "per_sim_class_correct": {
+    "rest": 0.9568345323741008,
+    "move": 0.9349593495934959,
+    "pinch": 0.8088235294117647,
+    "hold": 0.859375,
+    "hold_and_drag": 0.9846153846153847,
+    "fist": 0.8984375
+   },
+   "rule_longest_duration_only": {
+    "accuracy": 0.8214285714285714,
+    "balanced_accuracy": 0.7954286445200511,
+    "per_class_recall": {
+     "rest": 0.9465648854961832,
+     "pinch": 0.8088235294117647,
+     "hold": 0.53125,
+     "fist": 0.8828125,
+     "drag": 0.8076923076923077
+    },
+    "per_class_precision": {
+     "rest": 0.9763779527559056,
+     "pinch": 0.5759162303664922,
+     "hold": 0.8607594936708861,
+     "fist": 0.7483443708609272,
+     "drag": 0.963302752293578
+    },
+    "support": {
+     "rest": 262,
+     "pinch": 136,
+     "hold": 128,
+     "fist": 128,
+     "drag": 130
+    },
+    "labels": [
+     "rest",
+     "pinch",
+     "hold",
+     "fist",
+     "drag"
+    ],
+    "confusion_rows_true_cols_pred": [
+     [
+      248,
+      9,
+      0,
+      1,
+      4
+     ],
+     [
+      4,
+      110,
+      0,
+      22,
+      0
+     ],
+     [
+      1,
+      44,
+      68,
+      15,
+      0
+     ],
+     [
+      0,
+      4,
+      11,
+      113,
+      0
+     ],
+     [
+      1,
+      24,
+      0,
+      0,
+      105
+     ]
+    ],
+    "n": 784
+   }
+  },
+  "model_emg_only": {
+   "accuracy": 0.7908163265306123,
+   "balanced_accuracy": 0.7636597937031536,
+   "per_class_recall": {
+    "rest": 0.9198473282442748,
+    "pinch": 0.8382352941176471,
+    "hold": 0.546875,
+    "fist": 0.8671875,
+    "drag": 0.6461538461538462
+   },
+   "per_class_precision": {
+    "rest": 0.9836734693877551,
+    "pinch": 0.890625,
+    "hold": 0.7142857142857143,
+    "fist": 0.6306818181818182,
+    "drag": 0.6131386861313869
+   },
+   "support": {
+    "rest": 262,
+    "pinch": 136,
+    "hold": 128,
+    "fist": 128,
+    "drag": 130
+   },
+   "labels": [
+    "rest",
+    "pinch",
+    "hold",
+    "fist",
+    "drag"
+   ],
+   "confusion_rows_true_cols_pred": [
+    [
+     241,
+     13,
+     0,
+     6,
+     2
+    ],
+    [
+     3,
+     114,
+     0,
+     17,
+     2
+    ],
+    [
+     0,
+     1,
+     70,
+     20,
+     37
+    ],
+    [
+     0,
+     0,
+     5,
+     111,
+     12
+    ],
+    [
+     1,
+     0,
+     23,
+     22,
+     84
+    ]
+   ],
+   "n": 784,
+   "per_sim_class_correct": {
+    "rest": 0.9856115107913669,
+    "move": 0.8455284552845529,
+    "pinch": 0.8382352941176471,
+    "hold": 0.546875,
+    "hold_and_drag": 0.6461538461538462,
+    "fist": 0.8671875
+   },
+   "rule_longest_duration_only": {
+    "accuracy": 0.6900510204081632,
+    "balanced_accuracy": 0.6410438434769092,
+    "per_class_recall": {
+     "rest": 0.9198473282442748,
+     "pinch": 0.8455882352941176,
+     "hold": 0.2578125,
+     "fist": 0.828125,
+     "drag": 0.35384615384615387
+    },
+    "per_class_precision": {
+     "rest": 0.9836734693877551,
+     "pinch": 0.452755905511811,
+     "hold": 0.7333333333333333,
+     "fist": 0.6385542168674698,
+     "drag": 0.6216216216216216
+    },
+    "support": {
+     "rest": 262,
+     "pinch": 136,
+     "hold": 128,
+     "fist": 128,
+     "drag": 130
+    },
+    "labels": [
+     "rest",
+     "pinch",
+     "hold",
+     "fist",
+     "drag"
+    ],
+    "confusion_rows_true_cols_pred": [
+     [
+      241,
+      14,
+      0,
+      5,
+      2
+     ],
+     [
+      3,
+      115,
+      0,
+      17,
+      1
+     ],
+     [
+      0,
+      58,
+      33,
+      18,
+      19
+     ],
+     [
+      0,
+      13,
+      3,
+      106,
+      6
+     ],
+     [
+      1,
+      54,
+      9,
+      20,
+      46
+     ]
+    ],
+    "n": 784
+   }
+  },
+  "threshold_fallback": {
+   "accuracy": 0.6313775510204082,
+   "balanced_accuracy": 0.5711504460122276,
+   "per_class_recall": {
+    "rest": 0.9351145038167938,
+    "pinch": 0.40441176470588236,
+    "hold": 0.4921875,
+    "fist": 0.5625,
+    "drag": 0.46153846153846156
+   },
+   "per_class_precision": {
+    "rest": 0.5932203389830508,
+    "pinch": 0.7051282051282052,
+    "hold": 0.5,
+    "fist": 0.6857142857142857,
+    "drag": 0.967741935483871
+   },
+   "support": {
+    "rest": 262,
+    "pinch": 136,
+    "hold": 128,
+    "fist": 128,
+    "drag": 130
+   },
+   "labels": [
+    "rest",
+    "pinch",
+    "hold",
+    "fist",
+    "drag"
+   ],
+   "confusion_rows_true_cols_pred": [
+    [
+     245,
+     7,
+     3,
+     5,
+     2
+    ],
+    [
+     65,
+     55,
+     9,
+     7,
+     0
+    ],
+    [
+     58,
+     0,
+     63,
+     7,
+     0
+    ],
+    [
+     6,
+     11,
+     39,
+     72,
+     0
+    ],
+    [
+     39,
+     5,
+     12,
+     14,
+     60
+    ]
+   ],
+   "n": 784,
+   "per_sim_class_correct": {
+    "rest": 0.9424460431654677,
+    "move": 0.926829268292683,
+    "pinch": 0.40441176470588236,
+    "hold": 0.4921875,
+    "hold_and_drag": 0.46153846153846156,
+    "fist": 0.5625
+   },
+   "rule_longest_duration_only": {
+    "accuracy": 0.6211734693877551,
+    "balanced_accuracy": 0.558678726555214,
+    "per_class_recall": {
+     "rest": 0.9351145038167938,
+     "pinch": 0.4117647058823529,
+     "hold": 0.4765625,
+     "fist": 0.546875,
+     "drag": 0.4230769230769231
+    },
+    "per_class_precision": {
+     "rest": 0.5932203389830508,
+     "pinch": 0.509090909090909,
+     "hold": 0.5980392156862745,
+     "fist": 0.6862745098039216,
+     "drag": 0.9649122807017544
+    },
+    "support": {
+     "rest": 262,
+     "pinch": 136,
+     "hold": 128,
+     "fist": 128,
+     "drag": 130
+    },
+    "labels": [
+     "rest",
+     "pinch",
+     "hold",
+     "fist",
+     "drag"
+    ],
+    "confusion_rows_true_cols_pred": [
+     [
+      245,
+      7,
+      3,
+      5,
+      2
+     ],
+     [
+      65,
+      56,
+      9,
+      6,
+      0
+     ],
+     [
+      58,
+      2,
+      61,
+      7,
+      0
+     ],
+     [
+      6,
+      35,
+      17,
+      70,
+      0
+     ],
+     [
+      39,
+      10,
+      12,
+      14,
+      55
+     ]
+    ],
+    "n": 784
+   }
+  }
+ },
+ "meta": {
+  "classifier": "sklearn HistGradientBoostingClassifier(class_weight=balanced), two models: full (EMG+IMU) and emg_only",
+  "n_train_subjects": 75,
+  "n_test_subjects": 25,
+  "test_subjects": [
+   82,
+   36,
+   20,
+   5,
+   93,
+   16,
+   94,
+   52,
+   72,
+   90,
+   83,
+   13,
+   81,
+   37,
+   11,
+   10,
+   75,
+   8,
+   27,
+   9,
+   97,
+   23,
+   22,
+   19,
+   50
+  ],
+  "n_windows_train": 24710,
+  "n_windows_test": 8665,
+  "window_s": 1.5,
+  "train_stride_s": 0.25,
+  "n_clips": 3000,
+  "seed": 0,
+  "train_seconds": 224.9,
+  "truth_rule": "window 'causal state' label; first 0.8 s of hold/drag contact labelled pinch; sim move->rest; fist active mask from EMG envelope (no contact mask in data)",
+  "clip_rule": "engine output (smoothed+hysteresis); labels with >=0.3 s total duration are candidates; pinch only wins if no other candidate (hold/drag pass through pinch), else longest duration; else rest. Plain longest-duration rule also stored under rule_longest_duration_only. Truth = sim class (move->rest, hold_and_drag->drag). The 'sustained' rule was chosen after a first run showed hold mostly reported as its pinch onset (hold recall 0.53 under longest-only), so treat it as mildly tuned on held-out clips",
+  "caveats": "SYNTHETIC data only; sim pinch EMG barely above rest; never validated on real recordings; sim accuracy != real accuracy."
+ }
+}

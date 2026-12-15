@@ -1,0 +1,4 @@
+Copied from ~/mirage/work/idea-sim/viewer (READ-ONLY original) on 2026-12-15:
+  three.module.js, three.core.js     verbatim (three.js r187)
+  OrbitControls.js, limb.js, realbones.js   verbatim except the import path 'three' -> './three.module.js' (so no import map is needed)
+  ../assets/opensim_hand.{json,bin}, ATTRIBUTION.md   verbatim (OpenSim Arm26 hand bones, CC BY 3.0)

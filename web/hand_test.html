@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>hand3d test</title>
+<style>
+ html,body{margin:0;height:100%;background:#f7f8fa;font:13px -apple-system,Helvetica,Arial,sans-serif;color:#222}
+ #big{position:absolute;left:0;top:0;right:260px;bottom:0}
+ #side{position:absolute;right:0;top:0;width:260px;bottom:0;padding:10px;box-sizing:border-box;background:#fff;border-left:1px solid #dde}
+ .mini{width:240px;height:170px;border:1px solid #dde;border-radius:8px;overflow:hidden;margin-bottom:8px}
+ button{margin:2px;padding:4px 8px}
+ #lab{position:absolute;left:12px;top:10px;font-weight:600;font-size:16px}
+</style></head><body>
+<div id="big"></div><div id="lab">-</div>
+<div id="side"><div class="mini" id="m1"></div><div class="mini" id="m2"></div>
+ <div><button id="play">pause</button><button id="reset">reset view</button></div>
+ <div id="info"></div></div>
+<script type="module">
+import { createHand } from './hand3d.js';
+const big = createHand(document.getElementById('big'));
+const m1 = createHand(document.getElementById('m1'), { mini: true });
+const m2 = createHand(document.getElementById('m2'), { mini: true, background: null });
+window.__hand = big;
+const D = await (await fetch('../cache/hand_test_poses.json')).json();
+window.__frames = D.frames;
+let i = 0, playing = !new URLSearchParams(location.search).has('freeze'), last = performance.now();
+function show(k) {
+  const f = D.frames[k];
+  for (const h of [big, m1, m2]) { h.setPose(f.joints, f.rot); h.setGesture(f.label); }
+  document.getElementById('lab').textContent = f.label + '  t=' + f.t.toFixed(2) + ' s';
+}
+window.__show = (k, settle = true) => { show(k); if (settle) for (const h of [big, m1, m2]) { h.renderNow(1); h.renderNow(1); } };
+window.__ready = Promise.all([big.ready, m1.ready, m2.ready]).then(() => true);
+show(0);
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'pause' : 'play'; };
+document.getElementById('reset').onclick = () => big.resetView();
+setInterval(() => { if (playing) { i = (i + 1) % D.frames.length; show(i); } }, 1000 / D.hz);
+document.getElementById('info').textContent = 'subject ' + D.subject + ', ' + D.frames.length + ' frames @' + D.hz + ' Hz';
+</script></body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage - sEMG live</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%274%27 fill=%27%23338ced%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="name">Mirage</span><span class="sub">sEMG gesture lab</span></div>
+  <div class="chips">
+    <span class="chip" id="chip-dev" data-s="off"><i class="ic"></i><span id="chip-dev-t">Connecting</span></span>
+    <span class="chip" id="chip-cal" data-s="off"><i class="ic"></i><span id="chip-cal-t">Not calibrated</span></span>
+    <span class="chip" id="chip-ai" data-s="off"><i class="ic"></i><span id="chip-ai-t">AI off</span></span>
+    <button id="btn-eval" class="ghost small" type="button" aria-haspopup="dialog">Model accuracy</button>
+  </div>
+</header>
+
+<section class="controls">
+  <button id="btn-sim" class="primary" type="button">Simulate</button>
+  <button id="btn-reset" class="ghost" type="button">Reset</button>
+  <div class="sep"></div>
+  <div class="seg" id="gesture-pick" role="group" aria-label="Simulated gesture"></div>
+  <div class="sep"></div>
+  <button id="btn-cal" class="ghost" type="button">Calibrate</button>
+  <div class="cal-prog"><div class="bar"><div id="cal-bar"></div></div><span id="cal-msg">Rest, then pinch x3</span></div>
+  <div class="grow"></div>
+  <label class="switch" title="50 Hz notch + harmonics on the Filtered view"><input type="checkbox" id="chk-hum"><span class="trk"></span><span>Hum filter</span></label>
+</section>
+
+<main class="grid">
+  <section class="card hand-card">
+    <div class="card-h"><h2>Hand</h2><div class="badges"><span id="truth-badge" class="pill" hidden></span><span id="gest-badge" class="pill big" data-g="rest"><i class="dot"></i><span id="gest-label">rest</span><b id="gest-conf">-</b></span></div></div>
+    <div class="hand-stage"><div id="hand" class="hand"></div><div id="hand-ph" class="ph">Press <b>Simulate</b> to bring the hand to life</div></div>
+    <div class="probs" id="probs"></div>
+  </section>
+
+  <section class="card emg-card">
+    <div class="card-h"><h2>EMG</h2>
+      <div class="legend"><span><i style="background:var(--ch0)"></i>CH1</span><span><i style="background:var(--ch1)"></i>CH2</span></div>
+      <div class="grow"></div>
+      <span class="hum" id="hum-read" title="50 Hz amplitude on the raw signal">50 Hz hum <b id="hum-val">-</b></span>
+      <div class="seg small" id="view-pick" role="group" aria-label="EMG view"><button data-v="raw" type="button">Raw</button><button data-v="filt" type="button">Filtered</button><button data-v="both" type="button" class="on">Both</button></div>
+    </div>
+    <div class="emg-stack" id="emg-stack">
+      <div class="plot" id="plot-raw"><span class="tag">Raw <em>DC removed only</em></span><span class="scale" id="sc-raw"></span><canvas id="cv-raw"></canvas></div>
+      <div class="plot" id="plot-filt"><span class="tag">Filtered <em>20-450 Hz + notch</em></span><span class="scale" id="sc-filt"></span><canvas id="cv-filt"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card imu-card">
+    <div class="card-h"><h2>IMU</h2>
+      <div class="legend"><span><i style="background:var(--x)"></i>x</span><span><i style="background:var(--y)"></i>y</span><span><i style="background:var(--z)"></i>z</span></div>
+      <div class="grow"></div>
+      <span class="hum">pitch <b id="pitch">-</b> roll <b id="roll">-</b></span>
+    </div>
+    <div class="imu-row">
+      <div class="plot"><span class="tag">Accel <em>g</em></span><span class="scale" id="sc-acc"></span><canvas id="cv-acc"></canvas></div>
+      <div class="plot"><span class="tag">Gyro <em>deg/s</em></span><span class="scale" id="sc-gyr"></span><canvas id="cv-gyr"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<section class="bottom">
+  <div class="card metric"><h3>Activation</h3>
+    <div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path class="g-bg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/><path id="g-fg" class="g-fg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" stroke-dasharray="0 100"/></svg><div class="g-val"><b id="m-act">-</b><span>%</span></div></div>
+    <p class="note" id="m-rms">RMS -</p></div>
+  <div class="card metric"><h3>SNR</h3><div class="big"><b id="m-snr">-</b><span>dB</span></div><p class="note" id="m-snr-sub">per channel</p></div>
+  <div class="card metric"><h3>Signal quality</h3><div class="big"><span class="q" id="m-q" data-q="na"><i class="ic"></i><b>-</b></span></div><p class="note">contact / hum / clipping</p></div>
+  <div class="card metric"><h3>Median freq</h3><div class="big"><b id="m-mdf">-</b><span>Hz</span></div><p class="note" id="m-mdf-sub">per channel</p></div>
+  <div class="card metric fat"><h3>Fatigue trend</h3><div class="big"><span class="q" id="m-fat" data-q="na"><i class="ic"></i><b>-</b></span></div><canvas id="cv-spark"></canvas><p class="note" id="m-fat-sub">median freq over time</p></div>
+  <div class="card metric lat" id="card-lat" title="Simulator truth window start to first detected label"><h3>Latency</h3>
+    <div class="big"><b id="m-lat">-</b><span>ms</span></div>
+    <p class="note" id="m-lat-sub">median - · p90 -</p><p class="note" id="m-lat-cap">(sim truth -> detected)</p></div>
+  <div class="card ai"><div class="card-h"><h3>AI insight</h3><div class="grow"></div><button id="btn-ai" class="ghost small" type="button" disabled>Insight</button></div>
+    <p id="ai-text" class="ai-text muted">Add a key to enable.</p></div>
+</section>
+
+<div id="eval-modal" class="modal" hidden>
+  <div class="modal-bg" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="eval-title">
+    <div class="card-h"><h2 id="eval-title">Model accuracy</h2><span class="pill sim-badge" title="Evaluated on simulated subjects only">SIMULATED</span>
+      <div class="grow"></div>
+      <div class="seg small" id="eval-pick" role="group" aria-label="Model"><button data-m="model_full" type="button" class="on">EMG + IMU</button><button data-m="model_emg_only" type="button">EMG only</button></div>
+      <button id="eval-close" class="ghost small" type="button" aria-label="Close">Close</button></div>
+    <div id="eval-body"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
