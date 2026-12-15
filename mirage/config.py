@@ -14,7 +14,7 @@ CACHE_DIR = BASE / "cache"
 ENV_PATH = BASE / ".env"
 
 VERSION = "mirage-demo 1.0"
-HOST, PORT = "127.0.0.1", 8800
+HOST, PORT = os.environ.get("MIRAGE_HOST", "127.0.0.1"), int(os.environ.get("MIRAGE_PORT", "8800"))
 FS = 2000                       # EMG sample rate (Hz)  - bench2ch.ino RATE_HZ
 GAINS = (298.0, 1850.0)         # v3/bench2ch/bench_check.py EXPECT_G
 DC_MV = 1650.0                  # ADC-pin idle level (mV)

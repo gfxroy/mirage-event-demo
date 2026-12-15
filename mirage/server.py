@@ -562,11 +562,15 @@ class Backend:
 
 
 # ================================================================ FastAPI app
-def _origin_ok(origin):
+def _origin_ok(origin, host=None):
+    """Same-origin check: the browser Origin must match the Host it connected to (works behind a tunnel / proxy),
+    or be the local demo address.  Cross-site origins are still rejected."""
     if not origin:
         return True
-    host = origin.split("://", 1)[-1]
-    return host in ("127.0.0.1:%d" % config.PORT, "localhost:%d" % config.PORT)
+    o = origin.split("://", 1)[-1].lower()
+    if host and o == host.lower():
+        return True
+    return o in ("127.0.0.1:%d" % config.PORT, "localhost:%d" % config.PORT)
 
 
 def create_app(backend: Backend | None = None):
@@ -614,7 +618,7 @@ def create_app(backend: Backend | None = None):
 
     @app.post("/api/{cmd}")
     async def api_cmd(cmd: str, request: Request):
-        if not _origin_ok(request.headers.get("origin")):
+        if not _origin_ok(request.headers.get("origin"), request.headers.get("host")):
             return JSONResponse(dict(ok=False, error="bad origin"), status_code=403)
         try:
             body = await request.json()
@@ -628,7 +632,7 @@ def create_app(backend: Backend | None = None):
 
     @app.websocket("/ws")
     async def ws_endpoint(ws: WebSocket):
-        if not _origin_ok(ws.headers.get("origin")):
+        if not _origin_ok(ws.headers.get("origin"), ws.headers.get("host")):
             await ws.close(code=1008)
             return
         await ws.accept()
